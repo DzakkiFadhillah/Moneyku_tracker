@@ -1,5 +1,4 @@
 # Moneyku
-
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=rect&color=0:003B57,50:007D9C,100:00ADD8&height=180&section=header&text=MONEYKU&fontSize=48&fontColor=FFFFFF&fontAlignY=42&desc=PERSONAL%20FINANCE%20TRACKER&descSize=14&descAlignY=65&descColor=EAFBFF" width="100%" />
 </p>
