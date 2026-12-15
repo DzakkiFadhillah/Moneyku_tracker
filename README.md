@@ -1,118 +1,119 @@
- <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:003B57,45:007D9C,100:00ADD8&height=230&section=header&text=MONEYKU&fontSize=76&fontColor=FFFFFF&fontAlignY=43&desc=PERSONAL%20FINANCE%20TRACKER&descSize=17&descColor=D9F5FC&descAlignY=65" width="100%" alt="Moneyku"/>
+# Moneyku
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:003B57,50:007D9C,100:00ADD8&height=180&section=header&text=MONEYKU&fontSize=48&fontColor=FFFFFF&fontAlignY=42&desc=PERSONAL%20FINANCE%20TRACKER&descSize=14&descAlignY=65&descColor=EAFBFF" width="100%" />
 </p>
 
 <p align="center">
-  A personal finance tracker built with Go.
+  A simple personal finance tracker built with Go and modern web technologies.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Go-1.23-00ADD8?style=flat-square&logo=go&logoColor=white" />
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" />
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
   <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vanilla%20JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
 </p>
-
----
 
 ## Overview
 
-Moneyku is a lightweight web application for managing personal finances.
+Moneyku is a lightweight personal finance application designed to help users manage and track their daily income and expenses.
 
-It provides a straightforward way to record transactions, monitor income and expenses, and keep track of your current balance.
-
-The application runs on a single Go server, with SQLite handling local data storage and a frontend built without additional JavaScript frameworks.
+The application uses Go for its backend, SQLite for local data storage, and a native web frontend built with HTML, CSS, and vanilla JavaScript.
 
 ## Features
 
-- Record income and expenses.
-- Edit and delete transactions.
-- Automatic balance calculation.
-- Monthly financial summaries.
-- Expense breakdown by category.
-- Filter transaction history.
-- Light and dark themes.
-- Responsive interface.
-- Local SQLite storage.
+- Add, edit, and delete transactions
+- Undo deleted transactions
+- View balance, income, and expense summaries
+- Category-based expense breakdown
+- Filter transactions by month and category
+- View daily transaction history
+- Light and dark mode
+- Responsive interface
+- Loading, empty, and error states
+- Keyboard accessibility and reduced-motion support
 
-## Technology
+## Tech Stack
 
-| Layer | Technology |
+| Technology | Purpose |
 |---|---|
-| Backend | Go 1.23+ |
-| HTTP Server | net/http |
-| Database | SQLite |
-| Database Driver | modernc.org/sqlite |
-| Frontend | HTML5, CSS3, JavaScript |
-| Asset Embedding | go:embed |
-| Testing | Go testing, httptest |
+| Go 1.23+ | Backend application |
+| HTML5 | Frontend structure |
+| CSS3 | Styling and responsive layout |
+| JavaScript | Frontend interactions |
+| SQLite | Local database |
+| `net/http` | HTTP server and API |
+| `go:embed` | Embedding frontend assets |
+
+The frontend uses vanilla JavaScript without a frontend framework or bundler. SQLite runs locally through `modernc.org/sqlite`, so no separate database server is required.
 
 ## Project Structure
 
 ```text
-Moneyku/
+moneyku/
 ├── main.go
 ├── go.mod
 ├── README.md
-├── web/
-│   ├── index.html
-│   └── brand-mark.svg
-└── internal/
-    ├── api/
-    │   ├── handler.go
-    │   └── handler_test.go
-    ├── store/
-    │   ├── store.go
-    │   └── sqlitestore/
-    │       └── sqlite.go
-    └── transaction/
-        └── transaction.go
+├── .gitattributes
+│
+├── internal/
+│   ├── api/
+│   │   ├── handler.go
+│   │   └── handler_test.go
+│   │
+│   ├── store/
+│   │   ├── store.go
+│   │   └── sqlitestore/
+│   │       └── sqlite.go
+│   │
+│   └── transaction/
+│       └── transaction.go
+│
+└── web/
+    ├── index.html
+    └── brand-mark.svg
 ```
 
 ## Getting Started
 
-**Requirements**
+### Requirements
 
-- Go 1.23 or later.
-- Internet connection for initial dependency installation.
+- Go 1.23 or newer
 
-**Clone the repository**
-
-```bash
-git clone https://github.com/USERNAME/NAMA-REPO.git
-cd NAMA-REPO
-```
-
-**Install dependencies**
+### Clone the repository
 
 ```bash
-go mod tidy
+git clone <repository-url>
+cd moneyku
 ```
 
-**Run the application**
+### Run the application
 
 ```bash
 go run .
 ```
 
-Open `http://localhost:8080` in your browser.
+Open the application in your browser:
 
-The SQLite database file is created automatically when the application starts.
+```text
+http://localhost:8080
+```
 
 ## Configuration
 
-Moneyku supports environment-based configuration.
+Moneyku supports the following environment variables:
 
 | Variable | Default | Description |
 |---|---|---|
-| `PORT` | `8080` | HTTP server port |
-| `DB_PATH` | `keuangan.db` | SQLite database path |
+| `PORT` | `8080` | Application server port |
+| `DB_PATH` | `keuangan.db` | SQLite database location |
 
 Example:
 
-```powershell
-$env:PORT = "3000"
-$env:DB_PATH = "moneyku.db"
-go run .
+```bash
+PORT=8080 DB_PATH=keuangan.db go run .
 ```
 
 ## API Reference
@@ -125,57 +126,44 @@ go run .
 | DELETE | `/api/transactions/{id}` | Delete a transaction |
 | GET | `/api/summary` | Retrieve financial summary |
 
-Transaction endpoints support filtering by month, year, and category.
-
 ## Testing
 
-Run static analysis:
-
-```bash
-go vet ./...
-```
-
-Run tests:
+Run the test suite:
 
 ```bash
 go test ./...
 ```
 
+Check code quality:
+
+```bash
+go vet ./...
+```
+
 ## Build
 
-Compile the application into a standalone executable:
+Build Moneyku into a standalone executable:
 
 ```bash
 go build -o moneyku .
 ```
 
-On Windows:
-
-```powershell
-go build -o moneyku.exe .
-```
+The frontend assets are embedded into the Go binary using `go:embed`.
 
 ## Roadmap
 
-- [ ] Export financial reports.
-- [ ] Monthly budget limits.
-- [ ] Monthly expense trends.
+- [ ] Export transactions to CSV and PDF
+- [ ] Category-based budgets
+- [ ] Monthly financial trends
 
-## Data
+## Data Storage
 
-Transactions are stored locally in SQLite.
+Moneyku stores transaction data locally using SQLite. The database file is created based on the configured `DB_PATH`.
 
-Keep the database file out of version control by adding:
-
-```gitignore
-*.db
-*.db-journal
-*.db-wal
-*.db-shm
-```
+Database files and their SQLite journal files should not be committed to the repository.
 
 ---
 
 <p align="center">
-  <sub>Moneyku · Built with Go</sub>
+  Built with Go, HTML, CSS, JavaScript, and SQLite.
 </p>
