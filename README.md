@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=00ADD8&height=230&section=header&text=Moneyku&fontSize=76&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Dibangun%20dengan%20Go&descSize=24&descAlignY=58" alt="Moneyku, dibangun dengan Go" width="100%">
+  <img src="https://capsule-render.vercel.app/api?type=slice&color=0:00ADD8,100:10b981&height=260&section=header&text=Moneyku&fontSize=80&fontColor=ffffff&animation=twinkling&fontAlignY=40&desc=Dibangun%20dengan%20Go&descSize=24&descAlignY=62" alt="Moneyku, dibangun dengan Go" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1200&color=00ADD8&center=true&vCenter=true&width=700&height=45&lines=Dibangun+dengan+Go+(Golang);Satu+binary.+Tanpa+Node.js.+Tanpa+ribet.;Catat+uang.+Pantau+saldo.+Tenang." alt="Dibangun dengan Go. Satu binary. Tanpa Node.js. Tanpa ribet.">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&pause=1000&color=10b981&center=true&vCenter=true&width=700&height=45&lines=$+go+mod+tidy;$+go+run+.;Moneyku+siap+di+localhost%3A8080;Catat+uang.+Pantau+saldo.+Tenang." alt="go run . lalu Moneyku siap di localhost:8080">
 </p>
 
 <p align="center">
@@ -20,10 +20,10 @@
 
 <p align="center">
   <a href="#tentang">Tentang</a> |
+  <a href="#quick-start">Quick start</a> |
   <a href="#kenapa-go">Kenapa Go</a> |
   <a href="#tech-stack">Tech stack</a> |
   <a href="#fitur">Fitur</a> |
-  <a href="#menjalankan-aplikasi">Menjalankan</a> |
   <a href="#api">API</a> |
   <a href="#struktur-project">Struktur</a> |
   <a href="#pemecahan-masalah">Masalah umum</a>
@@ -37,21 +37,45 @@
 
 Semuanya berjalan dari **satu binary Go**. Server, API, database, dan tampilan web ada dalam satu program. Tidak ada Node.js, tidak ada bundler, dan tidak ada server database terpisah. Datamu tersimpan di satu file SQLite di komputermu sendiri.
 
+## Quick start
+
+Sudah punya Go 1.23+? Tiga perintah cukup:
+
+```bash
+git clone https://github.com/USERNAME/NAMA-REPO.git && cd NAMA-REPO
+go mod tidy
+go run .
+```
+
+Buka **http://localhost:8080**. Belum punya Go, atau `go.exe` diblokir Windows? Lihat [Menjalankan aplikasi](#menjalankan-aplikasi) dan [Pemecahan masalah](#pemecahan-masalah).
+
 ## Kenapa Go
 
 Seluruh backend Moneyku ditulis dengan **Go**, dan itu pilihan yang disengaja:
 
 - **Satu binary, tanpa ribet.** `go build` menghasilkan satu file executable yang sudah berisi server, API, dan seluruh tampilan web (lewat `go:embed`). Memindahkannya cukup menyalin satu file.
-- **Standard library sudah lengkap.** Routing (`net/http`), akses database (`database/sql`), embed file (`embed`), dan pengujian (`testing`, `httptest`) semuanya bawaan Go. Backend ini tidak memakai framework web.
+- **Standard library sudah lengkap.** Routing, akses database, embed file, dan pengujian semuanya bawaan Go. Backend ini tidak memakai framework web.
 - **Cepat dan hemat resource.** Cocok dijalankan di laptop biasa, server kecil, atau Codespaces.
 - **Mudah dirawat.** Kodenya eksplisit dan kecil. Handler hanya bergantung pada interface `Store`, jadi database bisa diganti atau dipalsukan di tes tanpa mengubah logika API.
+
+### Go di balik layar
+
+| Paket Go | Dipakai untuk |
+|---|---|
+| `net/http` | Server dan routing dengan pola method + path (mis. `GET /api/transactions`, `DELETE /api/transactions/{id}`) |
+| `embed` | Memasukkan folder `web/` ke dalam binary |
+| `database/sql` | Akses SQLite lewat driver pure-Go |
+| `encoding/json` | Membaca dan menulis body API |
+| `context` | Membatalkan query database saat request dibatalkan |
+| `os/signal` | Mematikan server dengan rapi saat menerima `Ctrl+C` |
+| `testing` + `net/http/httptest` | Tes handler API tanpa menjalankan server sungguhan |
 
 ## Tech stack
 
 | Lapisan | Teknologi | Peran |
 |---|---|---|
 | **Bahasa backend** | **Go 1.23+** | Server HTTP dan logika aplikasi |
-| Routing | `net/http` (`ServeMux`) | Routing dengan pola method + path (mis. `GET /api/transactions`), tanpa framework |
+| Routing | `net/http` (`ServeMux`) | Routing tanpa framework |
 | Database | SQLite lewat [`modernc.org/sqlite`](https://pkg.go.dev/modernc.org/sqlite) | Satu file `.db`. Driver pure-Go, jadi tidak butuh compiler C (CGO) |
 | Frontend | HTML5, CSS3, JavaScript murni | Antarmuka tanpa framework. CSS memakai custom properties, `prefers-color-scheme`, dan `prefers-reduced-motion` |
 | Pengemasan | `go:embed` | Folder `web/` dimasukkan ke dalam binary |
@@ -215,6 +239,7 @@ Moneyku/
 ├── main.go                  # Titik masuk: buka database, pasang route, jalankan server
 ├── go.mod
 ├── README.md
+├── .gitattributes           # Frontend tidak dihitung di statistik bahasa GitHub
 ├── web/                     # Frontend (di-embed ke binary)
 │   ├── index.html
 │   └── brand-mark.svg
@@ -269,5 +294,5 @@ File database berisi data keuangan pribadi, jadi **jangan di-commit ke Git**. Ta
 ```
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=00ADD8&height=120&section=footer" alt="" width="100%">
+  <img src="https://capsule-render.vercel.app/api?type=slice&color=0:00ADD8,100:10b981&height=120&section=footer" alt="" width="100%">
 </p>
