@@ -1,60 +1,63 @@
-# Moneyku
+ <div align="center">
 
-Aplikasi pencatatan keuangan pribadi berbasis Go untuk membantu mengelola pemasukan, pengeluaran, dan saldo dalam satu tempat.
+# MONEYKU
+
+**Personal Finance Tracker**
+
+A simple personal finance application built with Go.
+
+</div>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Go-1.23%2B-00ADD8?style=flat-square&logo=go&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQLite-Database-003B57?style=flat-square&logo=sqlite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Frontend-Vanilla-10B981?style=flat-square" />
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0B1F3A,50:123D70,100:2563EB&height=240&section=header&text=MONEYKU&fontSize=65&fontColor=FFFFFF&fontAlignY=43&desc=PERSONAL%20FINANCE%20TRACKER&descSize=17&descColor=BFD8FF&descAlignY=65" width="100%" alt="Moneyku Banner"/>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Go-1.23+-2563EB?style=flat-square&logo=go&logoColor=white">
+  <img src="https://img.shields.io/badge/SQLite-Database-2563EB?style=flat-square&logo=sqlite&logoColor=white">
+  <img src="https://img.shields.io/badge/HTML-CSS-JavaScript-2563EB?style=flat-square">
 </p>
 
 ---
 
-## Tentang
+## About
 
-Moneyku adalah aplikasi web sederhana untuk mencatat dan memantau kondisi keuangan pribadi.
+Moneyku is a simple web application designed to manage personal finances.
 
-Dibangun menggunakan Go sebagai backend, SQLite sebagai database, serta HTML, CSS, dan JavaScript untuk frontend.
+Track income, expenses, and balance through a clean interface with locally stored data.
 
-Seluruh aplikasi berjalan dalam satu program tanpa membutuhkan Node.js, bundler, maupun database server terpisah.
+Built with Go, SQLite, HTML, CSS, and vanilla JavaScript.
 
-## Fitur
+## Features
 
-- Pencatatan pemasukan dan pengeluaran.
-- Edit dan hapus transaksi.
-- Ringkasan saldo secara otomatis.
-- Rekap pemasukan dan pengeluaran.
-- Statistik pengeluaran berdasarkan kategori.
-- Filter transaksi berdasarkan bulan dan kategori.
-- Tema terang dan gelap.
-- Tampilan responsif untuk desktop dan mobile.
-- Penyimpanan data menggunakan SQLite.
+| Feature | Description |
+|---|---|
+| Transactions | Add, edit, and delete transactions |
+| Balance | Automatically calculate your balance |
+| Income | Track your total income |
+| Expenses | Monitor your spending |
+| Categories | Organize expenses by category |
+| History | Filter transactions by month and category |
+| Dark Mode | Light and dark themes |
+| Responsive | Desktop and mobile support |
 
 ## Tech Stack
 
-| Teknologi | Penggunaan |
+| Technology | Purpose |
 |---|---|
-| Go | Backend dan HTTP server |
+| Go | Backend |
 | SQLite | Database |
-| HTML5 | Struktur halaman |
-| CSS3 | Styling dan layout |
-| JavaScript | Interaksi frontend |
-| go:embed | Embedding file frontend |
+| HTML5 | Structure |
+| CSS3 | Styling |
+| JavaScript | Frontend interaction |
+| go:embed | Embed frontend files |
 
-## Preview
-
-<p align="center">
-  <i>Moneyku — Personal Finance Tracker</i>
-</p>
-
-<!-- Tambahkan screenshot aplikasi di sini -->
-
-## Quick Start
+## Getting Started
 
 ### Requirements
 
-- Go 1.23 atau lebih baru.
-- Koneksi internet untuk mengunduh dependensi pertama kali.
+- Go 1.23+
+- Internet connection for initial dependency installation.
 
 ### Installation
 
@@ -69,19 +72,17 @@ Install dependencies:
 go mod tidy
 ```
 
-Jalankan aplikasi:
+Run the application:
 
 ```bash
 go run .
 ```
 
-Buka browser:
+Open in your browser:
 
 ```text
 http://localhost:8080
 ```
-
-Database `keuangan.db` akan dibuat secara otomatis.
 
 ## Project Structure
 
@@ -105,52 +106,41 @@ Moneyku/
         └── transaction.go
 ```
 
-## API
+## API Reference
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/transactions` | Mengambil transaksi |
-| POST | `/api/transactions` | Menambahkan transaksi |
-| PUT | `/api/transactions/{id}` | Mengubah transaksi |
-| DELETE | `/api/transactions/{id}` | Menghapus transaksi |
-| GET | `/api/summary` | Mengambil ringkasan keuangan |
+| GET | `/api/transactions` | Get transactions |
+| POST | `/api/transactions` | Create transaction |
+| PUT | `/api/transactions/{id}` | Update transaction |
+| DELETE | `/api/transactions/{id}` | Delete transaction |
+| GET | `/api/summary` | Get financial summary |
 
 ## Configuration
 
-Moneyku mendukung konfigurasi melalui environment variable.
-
 | Variable | Default | Description |
 |---|---|---|
-| PORT | 8080 | HTTP server port |
-| DB_PATH | keuangan.db | Lokasi database |
+| `PORT` | `8080` | HTTP server port |
+| `DB_PATH` | `keuangan.db` | SQLite database location |
 
 ## Testing
 
-Jalankan pemeriksaan kode:
-
 ```bash
 go vet ./...
-```
-
-Jalankan unit test:
-
-```bash
 go test ./...
 ```
 
-## Development Plan
+## Roadmap
 
-- [ ] Export laporan keuangan ke CSV/PDF.
-- [ ] Pengaturan batas anggaran.
-- [ ] Grafik pengeluaran bulanan.
+- [ ] Export reports to CSV/PDF
+- [ ] Monthly budget management
+- [ ] Monthly expense charts
 
 ## Data Storage
 
-Seluruh data transaksi disimpan secara lokal menggunakan SQLite.
+Moneyku stores financial data locally using SQLite.
 
-Pastikan file database tidak ikut diunggah ke repository publik.
-
-Tambahkan konfigurasi berikut ke `.gitignore`:
+Add the following to `.gitignore`:
 
 ```gitignore
 *.db
@@ -162,5 +152,5 @@ Tambahkan konfigurasi berikut ke `.gitignore`:
 ---
 
 <p align="center">
-  Built with Go.
+  <sub>Built with Go · Moneyku</sub>
 </p>
